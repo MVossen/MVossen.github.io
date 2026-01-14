@@ -1,0 +1,128 @@
+---
+alwaysApply: false
+---
+# Rewards Logic - Cursor AI Rules
+
+## Project Overview
+Single-page informational website for **Rewards Logic** gamification consulting service 
+**Tagline:** Shape Needed Behaviors  
+**Brand essence:** Professional gamification expert. Systematic, logical, energizing. Win-win systems that make work better through serious game mechanics.
+
+---
+
+## Tech Stack
+- HTML5
+- Tailwind CSS (utility-first styling)
+- Swiper JS (for carousels/sliders)
+- Google Fonts: Space Grotesk (headers), Inter (body)
+
+## Content
+- Use https://www.linkedin.com/in/mjvossen/ for content guide
+- http://static.photos for image placeholders. If there is no appropriate category, use https://picsum.photos/ instead
+
+---
+
+## Typography
+
+### Usage
+- **Headers (h1-h6):** `font-family: 'Space Grotesk', sans-serif; font-weight: 700;`
+- **Body text:** `font-family: 'Inter', sans-serif;`
+- **Default weights:** 400 (regular), 500 (medium), 600 (semi-bold)
+
+---
+
+## Color Palette
+
+### Core Colors
+| Purpose | Color Name | Tailwind Class | Hex/RGB |
+|---------|------------|----------------|---------|
+| Primary | Midnight Blue | `bg-slate-950` `text-slate-950` | #020617 |
+| Secondary | Slate Gray | `bg-slate-700` `text-slate-700` | #334155 |
+| Neutral | Off-White/Light Gray | `bg-neutral-300` `text-neutral-300` | #d4d4d4 |
+| Accent | Neon Cyan | `bg-cyan-400` `text-cyan-400` | #22d3ee |
+
+### Usage Guidelines
+- **Backgrounds:** Predominantly `slate-950` with `slate-700` sections for depth
+- **Text:** `neutral-300` for body copy on dark backgrounds
+- **Highlights/CTAs:** `cyan-400` for buttons, hover states, interactive elements, borders
+- **Contrast:** Maintain high contrast (neutral-300 text on slate-950 background)
+- Leverage Tailwind color palette over hard-coded hex codes
+
+---
+
+## Design Principles
+
+### Visual Identity
+**DO:**
+- Professional with subtle game elements (score counters, progress indicators, level badges)
+- Systematic, grid-based layouts with precise alignment
+- Energizing animations (quick, snappy transitions—not slow fades)
+- Spacious padding and margins (generous whitespace)
+- High contrast for readability and impact
+- Sharp edges, geometric shapes (squares, hexagons, clean lines)
+- Subtle neon glow effects on accents (`shadow-cyan-400/50`)
+
+**DON'T:**
+- Cartoon graphics, playful illustrations, child-like elements
+- Organic curves, hand-drawn aesthetics, whimsical touches
+- Cluttered layouts with excessive decorative elements
+- Slow, lazy animations that feel sluggish
+- Low contrast or muddy color mixes
+
+### Tone & Voice
+- **Systematic:** Logical, mechanical precision—like a well-tuned game engine
+- **Expert:** Authoritative on gamification and behavioral design
+- **Energizing:** Creates momentum, motivates action
+- **Win-win:** Emphasizes mutual benefit, not zero-sum competition
+- **Serious Games:** Professional training simulations, not casual mobile games
+
+---
+
+## Layout Guidelines
+
+### Spacing
+- Use Tailwind's spacing scale generously: `py-16`, `px-8`, `gap-12`, `space-y-8`
+- Sections should breathe—minimum `py-20` on large screens
+- Content containers: `max-w-7xl mx-auto` for readability
+
+### Grid System
+- Use CSS Grid or Flexbox for structured layouts
+- Prefer even columns (2, 3, 4) over asymmetric splits
+- Align elements to a baseline grid for mechanical precision
+
+## Animation & Interaction
+
+### Principles
+- **Fast & Snappy:** 200-300ms transitions, not 500ms+
+- **Purposeful:** Animations guide attention (e.g., button hover, scroll reveal)
+- **Arcade Energy:** Quick flashes, pulsing glows on key elements
+
+---
+
+## Accessibility
+- Maintain WCAG AA contrast ratios (neutral-300 on slate-950 passes)
+- Use semantic HTML5 elements (`<header>`, `<nav>`, `<section>`, `<footer>`)
+- Alt text for all images
+- Keyboard navigable interactive elements
+- Focus states: `focus:ring-2 focus:ring-cyan-400 focus:outline-none`
+
+---
+
+## Code Style
+
+### HTML
+- Semantic, clean markup
+- Tailwind classes in logical order: layout → spacing → colors → typography → effects
+
+### CSS
+- Minimize custom CSS; leverage Tailwind utilities
+- Custom classes only for complex animations or repeated patterns
+
+## Quick Reference
+
+**When in doubt:**
+- Dark background, high contrast text
+- Generous spacing, clean alignment
+- Quick animations, purposeful interactions
+- Professional + arcade energy
+- Geometric precision, not organic flow

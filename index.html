@@ -11,31 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    
-    <style>
-      :root {
-        font-family: 'Inter', sans-serif;
-      }
-      h1, h2, h3, h4, h5, h6 {
-        font-family: 'Space Grotesk', sans-serif;
-        font-weight: 700;
-      }
-      body {
-        font-family: 'Inter', sans-serif;
-      }
-      .transition-fast {
-        transition: all 200ms ease;
-      }
-      .transition-fast:hover {
-        transition: all 200ms ease;
-      }
-    </style>
+ 
   </head>
   <body class="bg-slate-950 text-neutral-300">
     <!-- Header / Navigation -->
@@ -766,101 +742,6 @@
       </div>
     </footer>
 
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
-    <script>
-      // Initialize Impact Carousel (Before/After)
-      new Swiper('.impact-carousel', {
-        slidesPerView: 1,
-        spaceBetween: 30,
-        loop: true,
-        autoplay: {
-          delay: 5000,
-          disableOnInteraction: false,
-        },
-        pagination: {
-          el: '.impact-carousel .swiper-pagination',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: '.impact-carousel .swiper-button-next',
-          prevEl: '.impact-carousel .swiper-button-prev',
-        },
-        breakpoints: {
-          768: {
-            slidesPerView: 1,
-          },
-        },
-      });
-
-      // Initialize Companies Carousel
-      new Swiper('.companies-carousel', {
-        slidesPerView: 1,
-        spaceBetween: 30,
-        loop: true,
-        autoplay: {
-          delay: 6000,
-          disableOnInteraction: false,
-        },
-        pagination: {
-          el: '.companies-carousel .swiper-pagination',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: '.companies-carousel .swiper-button-next',
-          prevEl: '.companies-carousel .swiper-button-prev',
-        },
-        breakpoints: {
-          768: {
-            slidesPerView: 2,
-          },
-          1024: {
-            slidesPerView: 3,
-          },
-        },
-      });
-
-      // Initialize Case Studies Carousel
-      new Swiper('.case-studies-carousel', {
-        slidesPerView: 1,
-        spaceBetween: 30,
-        loop: true,
-        autoplay: {
-          delay: 7000,
-          disableOnInteraction: false,
-        },
-        pagination: {
-          el: '.case-studies-carousel .swiper-pagination',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: '.case-studies-carousel .swiper-button-next',
-          prevEl: '.case-studies-carousel .swiper-button-prev',
-        },
-        breakpoints: {
-          768: {
-            slidesPerView: 2,
-          },
-          1024: {
-            slidesPerView: 3,
-          },
-        },
-      });
-
-      // Smooth scrolling for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            target.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start'
-            });
-          }
-        });
-      });
-    </script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

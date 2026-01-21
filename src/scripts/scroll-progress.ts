@@ -23,9 +23,11 @@ export function initializeScrollProgress() {
     dotsContainer.innerHTML = ''
     sectionDots.length = 0
 
+    const windowHeight = window.innerHeight
     const documentHeight = document.documentElement.scrollHeight
+    const scrollableHeight = documentHeight - windowHeight
 
-    if (documentHeight <= 0) return
+    if (scrollableHeight <= 0) return
 
     // Create dots for each section
     sectionIds.forEach(sectionId => {
@@ -33,17 +35,32 @@ export function initializeScrollProgress() {
       if (!section) return
 
       // Get section position relative to document
-      const rect = section.getBoundingClientRect()
-      const sectionTop = rect.top + window.scrollY
+      // Use offsetTop which gives position relative to offsetParent (usually body)
+      let sectionTop = section.offsetTop
+      let offsetParent = section.offsetParent as HTMLElement | null
+      while (offsetParent && offsetParent !== document.body) {
+        sectionTop += offsetParent.offsetTop
+        offsetParent = offsetParent.offsetParent as HTMLElement | null
+      }
       
-      // Calculate position as percentage of document height
-      // Then convert to percentage of viewport height for positioning
-      const positionPercentage = (sectionTop / documentHeight) * 100
+      // Calculate what scroll position would show this section
+      // For sections in the initial viewport, the scroll position is 0
+      // For sections below, it's the position needed to scroll to reach them
+      const scrollPosition = Math.max(0, sectionTop)
+      
+      // Map scroll position to percentage of scrollable height
+      // This matches the progress bar calculation: (scrollTop / scrollableHeight) * 100
+      const positionPercentage = scrollableHeight > 0
+        ? (scrollPosition / scrollableHeight) * 100
+        : 0
+
+      // Clamp to 0-100% to ensure dots stay within viewport
+      const clampedPercentage = Math.max(0, Math.min(100, positionPercentage))
 
       // Create dot element
       const dot = document.createElement('div')
       dot.className = 'absolute left-1/2 w-2 h-2 rounded-full bg-cyan-400 opacity-40 transition-all duration-300'
-      dot.style.top = `${positionPercentage}%`
+      dot.style.top = `${clampedPercentage}%`
       dot.style.transform = 'translateX(-50%)'
       
       dotsContainer.appendChild(dot)
@@ -51,7 +68,7 @@ export function initializeScrollProgress() {
       sectionDots.push({
         element: dot,
         sectionId,
-        positionPercentage,
+        positionPercentage: clampedPercentage,
         passed: false
       })
     })

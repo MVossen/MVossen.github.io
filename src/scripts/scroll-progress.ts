@@ -3,23 +3,31 @@ export function initializeScrollProgress() {
   
   if (!progressBar) return
 
+  // Track the maximum scroll percentage reached
+  let maxScrollPercentage = 0
+
   const updateProgress = () => {
     const windowHeight = window.innerHeight
     const documentHeight = document.documentElement.scrollHeight
     const scrollTop = window.scrollY || document.documentElement.scrollTop
     
-    // Calculate scroll percentage
+    // Calculate current scroll percentage
     const scrollableHeight = documentHeight - windowHeight
-    const scrollPercentage = scrollableHeight > 0 
+    const currentScrollPercentage = scrollableHeight > 0 
       ? (scrollTop / scrollableHeight) * 100 
       : 0
     
-    // Update height
-    progressBar.style.height = `${scrollPercentage}%`
+    // Update max scroll percentage if current is greater
+    if (currentScrollPercentage > maxScrollPercentage) {
+      maxScrollPercentage = currentScrollPercentage
+    }
+    
+    // Update height and opacity based on max scroll percentage
+    progressBar.style.height = `${maxScrollPercentage}%`
     
     // Update opacity: starts at 0.2, increases to 1.0 as user scrolls
     // Using a smooth curve for better visual effect
-    const opacity = 0.2 + (scrollPercentage / 100) * 0.8
+    const opacity = 0.2 + (maxScrollPercentage / 100) * 0.8
     progressBar.style.opacity = opacity.toString()
   }
 
@@ -38,6 +46,9 @@ export function initializeScrollProgress() {
     }
   }, { passive: true })
 
-  // Update on resize
-  window.addEventListener('resize', updateProgress, { passive: true })
+  // Update on resize (reset max on resize to recalculate)
+  window.addEventListener('resize', () => {
+    maxScrollPercentage = 0
+    updateProgress()
+  }, { passive: true })
 }

@@ -1,10 +1,61 @@
+interface SectionDot {
+  element: HTMLElement
+  sectionId: string
+  positionPercentage: number
+  passed: boolean
+}
+
 export function initializeScrollProgress() {
   const progressBar = document.getElementById('scroll-progress-bar')
+  const dotsContainer = document.getElementById('scroll-progress-dots')
   
-  if (!progressBar) return
+  if (!progressBar || !dotsContainer) return
 
   // Track the maximum scroll percentage reached
   let maxScrollPercentage = 0
+  const sectionDots: SectionDot[] = []
+
+  // Find all sections with IDs (matching navigation links)
+  const sectionIds = ['gamification', 'why-us', 'how-us', 'proof', 'contact']
+  
+  const initializeDots = () => {
+    // Clear existing dots
+    dotsContainer.innerHTML = ''
+    sectionDots.length = 0
+
+    const documentHeight = document.documentElement.scrollHeight
+
+    if (documentHeight <= 0) return
+
+    // Create dots for each section
+    sectionIds.forEach(sectionId => {
+      const section = document.getElementById(sectionId)
+      if (!section) return
+
+      // Get section position relative to document
+      const rect = section.getBoundingClientRect()
+      const sectionTop = rect.top + window.scrollY
+      
+      // Calculate position as percentage of document height
+      // Then convert to percentage of viewport height for positioning
+      const positionPercentage = (sectionTop / documentHeight) * 100
+
+      // Create dot element
+      const dot = document.createElement('div')
+      dot.className = 'absolute left-1/2 w-2 h-2 rounded-full bg-cyan-400 opacity-40 transition-all duration-300'
+      dot.style.top = `${positionPercentage}%`
+      dot.style.transform = 'translateX(-50%)'
+      
+      dotsContainer.appendChild(dot)
+
+      sectionDots.push({
+        element: dot,
+        sectionId,
+        positionPercentage,
+        passed: false
+      })
+    })
+  }
 
   const updateProgress = () => {
     const windowHeight = window.innerHeight
@@ -29,9 +80,25 @@ export function initializeScrollProgress() {
     // Using a smooth curve for better visual effect
     const opacity = 0.2 + (maxScrollPercentage / 100) * 0.8
     progressBar.style.opacity = opacity.toString()
+
+    // Check and update dots when sections are passed
+    sectionDots.forEach(dot => {
+      const section = document.getElementById(dot.sectionId)
+      if (!section) return
+
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY
+      const hasPassed = scrollTop + windowHeight * 0.5 >= sectionTop // Consider passed when section is 50% up the viewport
+
+      if (hasPassed && !dot.passed) {
+        dot.passed = true
+        dot.element.classList.remove('opacity-40')
+        dot.element.classList.add('opacity-100', 'scale-125')
+      }
+    })
   }
 
-  // Initial update
+  // Initialize dots and progress
+  initializeDots()
   updateProgress()
 
   // Update on scroll (throttled for performance)
@@ -46,9 +113,10 @@ export function initializeScrollProgress() {
     }
   }, { passive: true })
 
-  // Update on resize (reset max on resize to recalculate)
+  // Update on resize (reinitialize dots and reset max)
   window.addEventListener('resize', () => {
     maxScrollPercentage = 0
+    initializeDots()
     updateProgress()
   }, { passive: true })
 }

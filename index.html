@@ -7,90 +7,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rewards Logic - Shape Needed Behaviors</title>
     <meta name="description" content="Professional gamification consulting that transforms work through serious game mechanics and behavioral design." />
-    
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
- 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-slate-950 text-neutral-300">
-    <!-- Header / Navigation -->
     <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-sm border-b border-slate-800">
       <nav class="max-w-7xl mx-auto px-8 py-4">
         <div class="flex items-center justify-between">
-          <div class="text-2xl font-bold font-['Space_Grotesk'] text-cyan-400">
-            Rewards Logic
+          <div class="text-2xl font-bold font-['Space_Grotesk'] text-cyan-400">Rewards Logic</div>
+          <div class="hidden md:flex items-center gap-8 text-sm uppercase tracking-[0.08em]">
+            <a href="#about-us" class="hover:text-cyan-400 transition-fast">About us</a>
+            <a href="#what-we-do" class="hover:text-cyan-400 transition-fast">What we do</a>
+            <a href="#services" class="hover:text-cyan-400 transition-fast">Our services</a>
+            <a href="#case-studies" class="hover:text-cyan-400 transition-fast">Featured case study</a>
+            <a href="#team" class="hover:text-cyan-400 transition-fast">Thought leadership</a>
           </div>
-          <div class="hidden md:flex space-x-8">
-            <a href="#gamification" class="text-neutral-300 hover:text-cyan-400 transition-fast focus:ring-2 focus:ring-cyan-400 focus:outline-none rounded px-2 py-1">Why Gamification?</a>
-            <a href="#why-us" class="text-neutral-300 hover:text-cyan-400 transition-fast focus:ring-2 focus:ring-cyan-400 focus:outline-none rounded px-2 py-1">Why Us?</a>
-            <a href="#how-us" class="text-neutral-300 hover:text-cyan-400 transition-fast focus:ring-2 focus:ring-cyan-400 focus:outline-none rounded px-2 py-1">How Us?</a>
-            <a href="#proof" class="text-neutral-300 hover:text-cyan-400 transition-fast focus:ring-2 focus:ring-cyan-400 focus:outline-none rounded px-2 py-1">Proof</a>
-            <a href="#contact" class="bg-cyan-400 text-slate-950 px-6 py-2 rounded font-semibold hover:bg-cyan-300 transition-fast focus:ring-2 focus:ring-cyan-400 focus:outline-none">Contact</a>
-          </div>
+          <a href="#contact" class="hidden md:inline-block bg-cyan-400 text-slate-950 px-5 py-2 rounded font-semibold hover:bg-cyan-300 transition-fast">Book collaboration</a>
         </div>
       </nav>
     </header>
 
-    <!-- Hero Section with Before/After Carousel -->
-    <section class="py-20 lg:py-26">
-      <div class="max-w-7xl mx-auto px-8">
-        <div class="text-center mb-12">
-          <h1 class="text-5xl lg:text-7xl font-bold mb-6 text-neutral-100">
-            Shape Needed Behaviors
-          </h1>
-        </div>
-        
-        <!-- Before/After Impact Carousel -->
-        <div class="swiper impact-carousel max-w-6xl mx-auto">
+    <section class="py-24 lg:py-28">
+      <div class="max-w-6xl mx-auto px-8 text-center">
+        <p class="text-6xl lg:text-8xl font-bold text-neutral-100 mb-10">Reward Logic</p>
+
+        <div class="swiper impact-carousel max-w-4xl mx-auto mb-10">
           <div class="swiper-wrapper">
             <div class="swiper-slide">
-              <div class="bg-slate-900 rounded-lg p-8 border border-slate-800">
-                <div class="grid md:grid-cols-2 gap-8">
-                  <div>
-                    <h3 class="text-red-400 font-semibold mb-4 text-lg">Before: Low Engagement</h3>
-                    <img src="https://picsum.photos/600/400?random=1" alt="Low engagement workplace" class="rounded-lg w-full h-64 object-cover" />
-                    <p class="mt-4 text-neutral-400">Employees disengaged, high turnover, minimal participation in training programs</p>
-                  </div>
-                  <div>
-                    <h3 class="text-cyan-400 font-semibold mb-4 text-lg">After: High Engagement</h3>
-                    <img src="https://picsum.photos/600/400?random=2" alt="High engagement workplace" class="rounded-lg w-full h-64 object-cover" />
-                    <p class="mt-4 text-neutral-400">Active participation, measurable skill development, increased retention and productivity</p>
-                  </div>
-                </div>
+              <div class="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                <img src="/hero-carousel/user-growth.png" alt="User Growth" class="w-full h-[360px] lg:h-[420px] object-cover rounded" />
+                <p class="text-cyan-400 font-semibold text-xl mt-4">User Growth</p>
               </div>
             </div>
             <div class="swiper-slide">
-              <div class="bg-slate-900 rounded-lg p-8 border border-slate-800">
-                <div class="grid md:grid-cols-2 gap-8">
-                  <div>
-                    <h3 class="text-red-400 font-semibold mb-4 text-lg">Before: Scattered Learning</h3>
-                    <img src="https://picsum.photos/600/400?random=3" alt="Unstructured learning" class="rounded-lg w-full h-64 object-cover" />
-                    <p class="mt-4 text-neutral-400">Unclear progress, no clear pathways, inconsistent skill development</p>
-                  </div>
-                  <div>
-                    <h3 class="text-cyan-400 font-semibold mb-4 text-lg">After: Structured Growth</h3>
-                    <img src="https://picsum.photos/600/400?random=4" alt="Structured learning pathways" class="rounded-lg w-full h-64 object-cover" />
-                    <p class="mt-4 text-neutral-400">Clear progression, measurable milestones, systematic skill advancement</p>
-                  </div>
-                </div>
+              <div class="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                <img src="/hero-carousel/goal-persistance.png" alt="Goal Persistance" class="w-full h-[360px] lg:h-[420px] object-cover rounded" />
+                <p class="text-cyan-400 font-semibold text-xl mt-4">Goal Persistance</p>
               </div>
             </div>
             <div class="swiper-slide">
-              <div class="bg-slate-900 rounded-lg p-8 border border-slate-800">
-                <div class="grid md:grid-cols-2 gap-8">
-                  <div>
-                    <h3 class="text-red-400 font-semibold mb-4 text-lg">Before: Low Adoption</h3>
-                    <img src="https://picsum.photos/600/400?random=5" alt="Low platform adoption" class="rounded-lg w-full h-64 object-cover" />
-                    <p class="mt-4 text-neutral-400">Platforms go unused, compliance gaps, wasted technology investments</p>
-                  </div>
-                  <div>
-                    <h3 class="text-cyan-400 font-semibold mb-4 text-lg">After: Active Participation</h3>
-                    <img src="https://picsum.photos/600/400?random=6" alt="Active platform usage" class="rounded-lg w-full h-64 object-cover" />
-                    <p class="mt-4 text-neutral-400">High adoption rates, sustained engagement, measurable ROI on technology</p>
-                  </div>
-                </div>
+              <div class="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                <img src="/hero-carousel/coordinate-impact.png" alt="Coordinate Impact" class="w-full h-[360px] lg:h-[420px] object-cover rounded" />
+                <p class="text-cyan-400 font-semibold text-xl mt-4">Coordinate Impact</p>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                <img src="/hero-carousel/overcome-trust-gaps.png" alt="Overcome Trust Gaps" class="w-full h-[360px] lg:h-[420px] object-cover rounded" />
+                <p class="text-cyan-400 font-semibold text-xl mt-4">Overcome Trust Gaps</p>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                <img src="/hero-carousel/work-culture.png" alt="Work Culture" class="w-full h-[360px] lg:h-[420px] object-cover rounded" />
+                <p class="text-cyan-400 font-semibold text-xl mt-4">Work Culture</p>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-slate-800 border border-slate-700 rounded-lg p-4">
+                <img src="/hero-carousel/launch-support.png" alt="Launch Support" class="w-full h-[360px] lg:h-[420px] object-cover rounded" />
+                <p class="text-cyan-400 font-semibold text-xl mt-4">Launch Support</p>
               </div>
             </div>
           </div>
@@ -98,649 +77,277 @@
           <div class="swiper-button-prev text-cyan-400"></div>
           <div class="swiper-button-next text-cyan-400"></div>
         </div>
+
+        <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-cyan-400">Shape Needed Behavior</h1>
       </div>
     </section>
 
-    <!-- Why Gamification? What is Gamification? -->
-    <section id="gamification" class="py-20 bg-slate-900/50">
+    <section id="what-we-do" class="py-20 bg-slate-900/50">
       <div class="max-w-7xl mx-auto px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-neutral-100">Why Gamification?</h2>
-        </div>
-        
-        <!-- What is Gamification Summary -->
-        <div class="max-w-4xl mx-auto mb-20">
-          <div class="bg-slate-800 rounded-lg p-8 lg:p-12 border border-slate-700">
-            <h3 class="text-3xl font-bold mb-6 text-cyan-400">What is Gamification?</h3>
-            <p class="text-lg text-neutral-300 leading-relaxed mb-6">
-              Gamification is the strategic application of game design elements—points, badges, leaderboards, progress tracking, and meaningful challenges—to non-game contexts. When implemented systematically, it transforms mundane tasks into engaging experiences that motivate behavior change.
+        <p class="uppercase text-xs tracking-[0.16em] text-cyan-400 mb-3">What we do</p>
+        <div class="grid lg:grid-cols-3 gap-10 items-center">
+          <div class="lg:col-span-1">
+            <h2 class="text-2xl lg:text-3xl font-bold text-neutral-100 leading-tight mb-6">
+              Reward Logic works closely with <span class="text-cyan-400">select</span> projects, at various stages, supporting with <span class="italic text-cyan-400">strategic designs</span> that sustainably gamify impact.
+            </h2>
+            <p class="text-lg leading-relaxed text-neutral-300">
+              We design and implements gamification strategies that bridge the gap between short-term join incentives and long-term, committed ecosystems. We help you shape the behaviors that drive sustainable success, whether commercial, cultural, or mission.
             </p>
-            <div class="grid md:grid-cols-3 gap-6 mt-8">
-              <div class="bg-slate-950 p-6 rounded-lg border border-slate-700">
-                <div class="text-4xl font-bold text-cyan-400 mb-2">85%</div>
-                <p class="text-neutral-400">Average increase in engagement when gamification is properly implemented</p>
-              </div>
-              <div class="bg-slate-950 p-6 rounded-lg border border-slate-700">
-                <div class="text-4xl font-bold text-cyan-400 mb-2">3x</div>
-                <p class="text-neutral-400">Faster skill acquisition through structured progression and feedback loops</p>
-              </div>
-              <div class="bg-slate-950 p-6 rounded-lg border border-slate-700">
-                <div class="text-4xl font-bold text-cyan-400 mb-2">40%</div>
-                <p class="text-neutral-400">Reduction in training costs while improving retention and application</p>
-              </div>
-            </div>
           </div>
-        </div>
 
-        <!-- Real Companies and Impacts Carousel -->
-        <div class="mb-8">
-          <h3 class="text-3xl font-bold mb-8 text-center text-neutral-100">Real Companies, Real Impact</h3>
-          <div class="swiper companies-carousel">
-            <div class="swiper-wrapper">
-              <div class="swiper-slide">
-                <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 h-full">
-                  <div class="text-cyan-400 text-sm font-semibold mb-4">FORTUNE 500 RETAILER</div>
-                  <h4 class="text-2xl font-bold mb-4 text-neutral-100">Employee Training Transformation</h4>
-                  <p class="text-neutral-300 mb-6">
-                    Implemented gamified learning platform for 50,000+ employees across 500+ locations. 
-                  </p>
-                  <div class="space-y-3">
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">92%</span>
-                      <span class="text-neutral-400">Course completion rate (up from 34%)</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">$2.4M</span>
-                      <span class="text-neutral-400">Annual training cost reduction</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">6 months</span>
-                      <span class="text-neutral-400">Time to proficiency reduced by 60%</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="swiper-slide">
-                <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 h-full">
-                  <div class="text-cyan-400 text-sm font-semibold mb-4">HEALTHCARE SYSTEM</div>
-                  <h4 class="text-2xl font-bold mb-4 text-neutral-100">Compliance & Safety Engagement</h4>
-                  <p class="text-neutral-300 mb-6">
-                    Gamified safety and compliance program for 8,000 healthcare workers.
-                  </p>
-                  <div class="space-y-3">
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">78%</span>
-                      <span class="text-neutral-400">Increase in safety protocol adherence</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">45%</span>
-                      <span class="text-neutral-400">Reduction in compliance violations</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">4.8/5</span>
-                      <span class="text-neutral-400">Employee satisfaction rating</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="swiper-slide">
-                <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 h-full">
-                  <div class="text-cyan-400 text-sm font-semibold mb-4">TECH STARTUP</div>
-                  <h4 class="text-2xl font-bold mb-4 text-neutral-100">Sales Performance Optimization</h4>
-                  <p class="text-neutral-300 mb-6">
-                    Gamified sales enablement system for 200-person sales team.
-                  </p>
-                  <div class="space-y-3">
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">156%</span>
-                      <span class="text-neutral-400">Increase in qualified leads generated</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">28%</span>
-                      <span class="text-neutral-400">Improvement in quota attainment</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">12 months</span>
-                      <span class="text-neutral-400">ROI achieved in first year</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="swiper-slide">
-                <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 h-full">
-                  <div class="text-cyan-400 text-sm font-semibold mb-4">FINANCIAL SERVICES</div>
-                  <h4 class="text-2xl font-bold mb-4 text-neutral-100">Customer Onboarding Excellence</h4>
-                  <p class="text-neutral-300 mb-6">
-                    Gamified customer journey for new account onboarding across digital channels.
-                  </p>
-                  <div class="space-y-3">
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">64%</span>
-                      <span class="text-neutral-400">Increase in account activation rate</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">31%</span>
-                      <span class="text-neutral-400">Reduction in onboarding time</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                      <span class="text-cyan-400 font-bold">4.2x</span>
-                      <span class="text-neutral-400">Increase in feature adoption</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="lg:col-span-2">
+            <div class="bg-slate-800 border border-slate-700 rounded-lg p-6 lg:p-8">
+              <svg viewBox="0 0 980 460" class="w-full h-auto" role="img" aria-label="Services diagram">
+                <defs>
+                  <filter id="softGlow">
+                    <feGaussianBlur stdDeviation="2.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Expansion lines -->
+                <line x1="360" y1="230" x2="620" y2="110" stroke="#22d3ee" stroke-width="2.5" opacity="0.85" />
+                <line x1="360" y1="230" x2="700" y2="230" stroke="#22d3ee" stroke-width="2.5" opacity="0.85" />
+                <line x1="360" y1="230" x2="620" y2="350" stroke="#22d3ee" stroke-width="2.5" opacity="0.85" />
+
+                <!-- Concentric core -->
+                <circle cx="260" cy="230" r="130" fill="none" stroke="#22d3ee" stroke-width="2.8" opacity="0.9" />
+                <circle cx="260" cy="230" r="100" fill="none" stroke="#22d3ee" stroke-width="2.8" opacity="0.9" />
+                <circle cx="260" cy="230" r="70" fill="none" stroke="#22d3ee" stroke-width="3.5" filter="url(#softGlow)" />
+                <circle cx="260" cy="230" r="42" fill="none" stroke="#22d3ee" stroke-width="4" filter="url(#softGlow)" />
+
+                <text x="260" y="206" text-anchor="middle" fill="#22d3ee" font-size="25" font-weight="700" font-family="Inter, sans-serif">Gamification</text>
+                <text x="260" y="234" text-anchor="middle" fill="#22d3ee" font-size="23" font-weight="700" font-family="Inter, sans-serif">Strategy Mechanism</text>
+                <text x="260" y="262" text-anchor="middle" fill="#22d3ee" font-size="23" font-weight="700" font-family="Inter, sans-serif">Design</text>
+
+                <!-- Outer expansion nodes -->
+                <circle cx="700" cy="110" r="84" fill="none" stroke="#22d3ee" stroke-width="3" />
+                <text x="700" y="102" text-anchor="middle" fill="#22d3ee" font-size="26" font-weight="700" font-family="Inter, sans-serif">Incremental</text>
+                <text x="700" y="132" text-anchor="middle" fill="#22d3ee" font-size="26" font-weight="700" font-family="Inter, sans-serif">Piloting</text>
+
+                <circle cx="780" cy="230" r="84" fill="none" stroke="#22d3ee" stroke-width="3" />
+                <text x="780" y="238" text-anchor="middle" fill="#22d3ee" font-size="28" font-weight="700" font-family="Inter, sans-serif">Market Support</text>
+
+                <circle cx="700" cy="350" r="88" fill="none" stroke="#22d3ee" stroke-width="3" />
+                <text x="700" y="338" text-anchor="middle" fill="#22d3ee" font-size="24" font-weight="700" font-family="Inter, sans-serif">Capacity and</text>
+                <text x="700" y="368" text-anchor="middle" fill="#22d3ee" font-size="24" font-weight="700" font-family="Inter, sans-serif">Future-proofing</text>
+              </svg>
             </div>
-            <div class="swiper-pagination mt-8"></div>
-            <div class="swiper-button-prev text-cyan-400"></div>
-            <div class="swiper-button-next text-cyan-400"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Why Us? -->
-    <section id="why-us" class="py-20">
+    <section id="about-us" class="py-24">
       <div class="max-w-7xl mx-auto px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-neutral-100">Why Us?</h2>
-        </div>
+        <p class="uppercase text-xs tracking-[0.16em] text-cyan-400 mb-3">What makes us different</p>
+        <h2 class="text-4xl lg:text-5xl font-bold text-neutral-100 mb-8">What makes us different</h2>
+        <p class="max-w-5xl text-lg text-neutral-300 leading-relaxed mb-10">
+          • Meaning, values, and motivation understood with rigor of philosophy PhD.<br />
+          • Consulting agency practice crafting cutting-edge incentive systems.<br />
+          • Lived experience partnering with Fortune 500 leaders navigating high stakes problems on tight timelines.<br />
+          • Ability to bridge the disciplines and departments lasting systems require.
+        </p>
+        <p class="max-w-5xl text-neutral-400 leading-relaxed">
+          You need a sharp blade to cut your Gordian knot. We provide the edge: theoretical and practical knowledge fused in the consulting crucible, honed by years of practice.
+        </p>
+      </div>
+    </section>
 
-        <!-- Personalize + Credibility History -->
-        <div class="max-w-4xl mx-auto mb-20">
-          <div class="bg-slate-800 rounded-lg p-8 lg:p-12 border border-slate-700">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-              <div>
-                <h3 class="text-3xl font-bold mb-6 text-cyan-400">Expertise That Delivers</h3>
-                <p class="text-lg text-neutral-300 leading-relaxed mb-6">
-                  With deep expertise in behavioral psychology, game design, and organizational development, we create gamification systems that don't just look good—they drive measurable business results.
-                </p>
-                <p class="text-neutral-300 leading-relaxed mb-6">
-                  Our systematic approach ensures every element serves a purpose: increasing engagement, improving performance, and creating win-win outcomes for organizations and their people.
-                </p>
-                <div class="space-y-4">
-                  <div class="flex items-start gap-3">
-                    <span class="text-cyan-400 font-bold text-xl">✓</span>
-                    <span class="text-neutral-300">15+ years in gamification and behavioral design</span>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <span class="text-cyan-400 font-bold text-xl">✓</span>
-                    <span class="text-neutral-300">Proven track record with Fortune 500 companies</span>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <span class="text-cyan-400 font-bold text-xl">✓</span>
-                    <span class="text-neutral-300">Data-driven methodology with measurable ROI</span>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <span class="text-cyan-400 font-bold text-xl">✓</span>
-                    <span class="text-neutral-300">Focus on serious games and professional training</span>
-                  </div>
-                </div>
-              </div>
-              <div class="bg-slate-950 rounded-lg p-8 border border-slate-700">
-                <img src="https://picsum.photos/500/600?random=profile" alt="Gamification expert" class="rounded-lg w-full" />
-              </div>
-            </div>
+    <section id="value-prop" class="py-24 bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-8">
+        <p class="uppercase text-xs tracking-[0.16em] text-cyan-400 mb-3">Our value proposition</p>
+        <h2 class="text-4xl lg:text-5xl font-bold text-neutral-100 mb-12">Our value proposition</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-7">
+            <h3 class="font-bold text-neutral-100 mb-3">It’s the Right Time</h3>
+            <p class="text-neutral-400">Strategy bridging near term spend into long term systemic returns. Designs meeting you where you’re at now.</p>
           </div>
-        </div>
-
-        <!-- Case Studies Carousel -->
-        <div class="mb-16">
-          <h3 class="text-3xl font-bold mb-8 text-center text-neutral-100">Case Studies</h3>
-          <div class="swiper case-studies-carousel">
-            <div class="swiper-wrapper">
-              <div class="swiper-slide">
-                <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 h-full">
-                  <div class="text-cyan-400 text-sm font-semibold mb-4">CASE STUDY #1</div>
-                  <h4 class="text-2xl font-bold mb-4 text-neutral-100">Enterprise Learning Platform</h4>
-                  <p class="text-neutral-300 mb-6">
-                    Designed and implemented comprehensive gamification system for large-scale corporate training platform serving 100,000+ users.
-                  </p>
-                  <div class="space-y-4 mb-6">
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Challenge</div>
-                      <div class="text-neutral-300">Low completion rates, poor engagement, high training costs</div>
-                    </div>
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Solution</div>
-                      <div class="text-neutral-300">Multi-layered gamification with progression systems, achievements, and social learning</div>
-                    </div>
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Results</div>
-                      <div class="text-cyan-400 font-semibold">87% completion rate • 3.2x engagement increase • $5M annual savings</div>
-                    </div>
-                  </div>
-                  <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-fast font-semibold">Read Full Case Study →</a>
-                </div>
-              </div>
-              <div class="swiper-slide">
-                <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 h-full">
-                  <div class="text-cyan-400 text-sm font-semibold mb-4">CASE STUDY #2</div>
-                  <h4 class="text-2xl font-bold mb-4 text-neutral-100">Sales Enablement Program</h4>
-                  <p class="text-neutral-300 mb-6">
-                    Created competitive gamification framework for distributed sales organization to improve performance and collaboration.
-                  </p>
-                  <div class="space-y-4 mb-6">
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Challenge</div>
-                      <div class="text-neutral-300">Inconsistent performance, low team collaboration, unclear goals</div>
-                    </div>
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Solution</div>
-                      <div class="text-neutral-300">Team-based challenges, individual skill tracks, transparent leaderboards</div>
-                    </div>
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Results</div>
-                      <div class="text-cyan-400 font-semibold">32% revenue increase • 89% satisfaction • 15% retention improvement</div>
-                    </div>
-                  </div>
-                  <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-fast font-semibold">Read Full Case Study →</a>
-                </div>
-              </div>
-              <div class="swiper-slide">
-                <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 h-full">
-                  <div class="text-cyan-400 text-sm font-semibold mb-4">CASE STUDY #3</div>
-                  <h4 class="text-2xl font-bold mb-4 text-neutral-100">Healthcare Compliance Training</h4>
-                  <p class="text-neutral-300 mb-6">
-                    Developed engaging compliance training system that made required learning enjoyable and effective.
-                  </p>
-                  <div class="space-y-4 mb-6">
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Challenge</div>
-                      <div class="text-neutral-300">Mandatory training seen as burden, poor retention, compliance gaps</div>
-                    </div>
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Solution</div>
-                      <div class="text-neutral-300">Scenario-based learning, progress visualization, certification pathways</div>
-                    </div>
-                    <div>
-                      <div class="text-sm text-neutral-400 mb-1">Results</div>
-                      <div class="text-cyan-400 font-semibold">95% completion • 4.9/5 rating • Zero compliance violations</div>
-                    </div>
-                  </div>
-                  <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-fast font-semibold">Read Full Case Study →</a>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-pagination mt-8"></div>
-            <div class="swiper-button-prev text-cyan-400"></div>
-            <div class="swiper-button-next text-cyan-400"></div>
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-7">
+            <h3 class="font-bold text-neutral-100 mb-3">It’s the Right Person</h3>
+            <p class="text-neutral-400">Solve two complex problems at once: long-term behavior change and sustainable business growth.</p>
           </div>
-        </div>
-
-        <!-- Comparison to Competitors -->
-        <div class="max-w-5xl mx-auto">
-          <h3 class="text-3xl font-bold mb-8 text-center text-neutral-100">How We Compare</h3>
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 overflow-x-auto">
-            <table class="w-full">
-              <thead>
-                <tr class="border-b border-slate-700">
-                  <th class="text-left py-4 px-4 text-neutral-300 font-semibold">Feature</th>
-                  <th class="text-center py-4 px-4 text-cyan-400 font-bold">Rewards Logic</th>
-                  <th class="text-center py-4 px-4 text-neutral-400 font-semibold">Generic Agencies</th>
-                  <th class="text-center py-4 px-4 text-neutral-400 font-semibold">Platform Vendors</th>
-                </tr>
-              </thead>
-              <tbody class="text-neutral-300">
-                <tr class="border-b border-slate-700">
-                  <td class="py-4 px-4">Deep Gamification Expertise</td>
-                  <td class="text-center py-4 px-4 text-cyan-400 font-bold">✓</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Limited</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Templates Only</td>
-                </tr>
-                <tr class="border-b border-slate-700">
-                  <td class="py-4 px-4">Custom Behavioral Design</td>
-                  <td class="text-center py-4 px-4 text-cyan-400 font-bold">✓</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">One-Size-Fits-All</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Pre-Built Only</td>
-                </tr>
-                <tr class="border-b border-slate-700">
-                  <td class="py-4 px-4">ROI Measurement & Analytics</td>
-                  <td class="text-center py-4 px-4 text-cyan-400 font-bold">✓</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Basic</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Platform Metrics</td>
-                </tr>
-                <tr class="border-b border-slate-700">
-                  <td class="py-4 px-4">Enterprise-Scale Experience</td>
-                  <td class="text-center py-4 px-4 text-cyan-400 font-bold">✓</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Small-Medium</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Limited</td>
-                </tr>
-                <tr>
-                  <td class="py-4 px-4">Focus on Serious Games</td>
-                  <td class="text-center py-4 px-4 text-cyan-400 font-bold">✓</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Entertainment Focus</td>
-                  <td class="text-center py-4 px-4 text-neutral-500">Generic</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-7">
+            <h3 class="font-bold text-neutral-100 mb-3">It’s the Right Reasons</h3>
+            <p class="text-neutral-400">Progress towards sustainable, harmonious success. What excites us is potential for win-win impacts across stakeholder groups.</p>
+          </div>
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-7">
+            <h3 class="font-bold text-neutral-100 mb-3">Long-Term Value</h3>
+            <p class="text-neutral-400">To boldly discover new meaningful forms of work and prosumption.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How Us? -->
-    <section id="how-us" class="py-20 bg-slate-900/50">
+    <section id="services" class="py-24">
       <div class="max-w-7xl mx-auto px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-neutral-100">How Us?</h2>
-          <p class="text-xl text-neutral-400 max-w-3xl mx-auto">
-            Systematic approach to gamification that delivers measurable results
+        <p class="uppercase text-xs tracking-[0.16em] text-cyan-400 mb-3">Our services</p>
+        <h2 class="text-4xl lg:text-5xl font-bold text-neutral-100 mb-4">Customize the Package that Helps Right</h2>
+        <p class="text-neutral-300 max-w-4xl mb-10">Options supporting you wherever you’re at.</p>
+        <div class="grid lg:grid-cols-3 gap-8">
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-8">
+            <h3 class="text-2xl font-bold text-cyan-400 mb-4">Gamification Strategy</h3>
+            <ul class="space-y-2 text-neutral-300 text-sm">
+              <li>Gamification Blueprints</li>
+              <li>Gamification Pilots</li>
+              <li>Gamified Go-to-Market</li>
+              <li>Gamification Audit</li>
+              <li>Gamification Capacity Building</li>
+            </ul>
+          </div>
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-8">
+            <h3 class="text-2xl font-bold text-cyan-400 mb-4">Embedded and Growth</h3>
+            <ul class="space-y-2 text-neutral-300 text-sm">
+              <li>Gamified Employee Work</li>
+              <li>Chicken-Egg Network Growth</li>
+              <li>Embedded Gamification Partner</li>
+              <li>Competitive Analysis</li>
+              <li>Strategy Roadmap</li>
+            </ul>
+          </div>
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-8">
+            <h3 class="text-2xl font-bold text-cyan-400 mb-4">Risk and Rescue</h3>
+            <ul class="space-y-2 text-neutral-300 text-sm">
+              <li>Ethics and Reputation Risks Assessment</li>
+              <li>Rescue Intervention</li>
+              <li>Motivations Study</li>
+              <li>Adjust right now, on time and in budget!</li>
+              <li>Have we thought it through enough to make the call?</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-10 bg-slate-900 border border-slate-700 rounded-lg p-8">
+          <p class="text-neutral-300 leading-relaxed mb-4">
+            Not every engagement looks the same. We offer modular services so you can start where you need to and build from there. Focus on what matters now, build toward systemic strength, without committing to more than makes sense right now.
+          </p>
+          <p class="text-neutral-300 leading-relaxed">
+            We also provide full-service, fractionalized senior gamification support for teams not ready for a full time hire, but for whom performant incentive systems are critical for brand and product outcomes.
           </p>
         </div>
+      </div>
+    </section>
 
-        <!-- Services Menu -->
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 hover:border-cyan-400 transition-fast">
-            <div class="text-cyan-400 text-4xl mb-4">🎯</div>
-            <h3 class="text-2xl font-bold mb-4 text-neutral-100">Strategy & Design</h3>
-            <p class="text-neutral-300 mb-6">
-              Comprehensive gamification strategy tailored to your business objectives, audience, and organizational culture.
-            </p>
-            <ul class="space-y-2 text-neutral-400">
-              <li>• Behavioral analysis</li>
-              <li>• Game mechanics design</li>
-              <li>• Engagement framework</li>
-              <li>• Implementation roadmap</li>
-            </ul>
-          </div>
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 hover:border-cyan-400 transition-fast">
-            <div class="text-cyan-400 text-4xl mb-4">⚙️</div>
-            <h3 class="text-2xl font-bold mb-4 text-neutral-100">Implementation</h3>
-            <p class="text-neutral-300 mb-6">
-              End-to-end implementation of gamification systems, from technical integration to user onboarding.
-            </p>
-            <ul class="space-y-2 text-neutral-400">
-              <li>• Platform integration</li>
-              <li>• Technical development</li>
-              <li>• Content design</li>
-              <li>• Launch support</li>
-            </ul>
-          </div>
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 hover:border-cyan-400 transition-fast">
-            <div class="text-cyan-400 text-4xl mb-4">📊</div>
-            <h3 class="text-2xl font-bold mb-4 text-neutral-100">Analytics & Optimization</h3>
-            <p class="text-neutral-300 mb-6">
-              Data-driven insights and continuous optimization to maximize engagement and ROI.
-            </p>
-            <ul class="space-y-2 text-neutral-400">
-              <li>• Performance metrics</li>
-              <li>• User behavior analysis</li>
-              <li>• A/B testing</li>
-              <li>• Iterative improvements</li>
-            </ul>
-          </div>
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 hover:border-cyan-400 transition-fast">
-            <div class="text-cyan-400 text-4xl mb-4">🎓</div>
-            <h3 class="text-2xl font-bold mb-4 text-neutral-100">Training & Workshops</h3>
-            <p class="text-neutral-300 mb-6">
-              Empower your team with gamification knowledge through hands-on training and workshops.
-            </p>
-            <ul class="space-y-2 text-neutral-400">
-              <li>• Team training programs</li>
-              <li>• Executive briefings</li>
-              <li>• Design workshops</li>
-              <li>• Best practices sharing</li>
-            </ul>
-          </div>
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 hover:border-cyan-400 transition-fast">
-            <div class="text-cyan-400 text-4xl mb-4">🔄</div>
-            <h3 class="text-2xl font-bold mb-4 text-neutral-100">Ongoing Support</h3>
-            <p class="text-neutral-300 mb-6">
-              Continuous support to ensure your gamification system evolves with your needs.
-            </p>
-            <ul class="space-y-2 text-neutral-400">
-              <li>• Regular check-ins</li>
-              <li>• Feature enhancements</li>
-              <li>• Troubleshooting</li>
-              <li>• Strategic consulting</li>
-            </ul>
-          </div>
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 hover:border-cyan-400 transition-fast">
-            <div class="text-cyan-400 text-4xl mb-4">🔍</div>
-            <h3 class="text-2xl font-bold mb-4 text-neutral-100">Audits & Reviews</h3>
-            <p class="text-neutral-300 mb-6">
-              Comprehensive evaluation of existing gamification implementations to identify improvement opportunities.
-            </p>
-            <ul class="space-y-2 text-neutral-400">
-              <li>• System assessment</li>
-              <li>• Engagement analysis</li>
-              <li>• Recommendations</li>
-              <li>• Improvement roadmap</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Pricing/Engagement Info -->
-        <div class="max-w-4xl mx-auto">
-          <div class="bg-slate-800 rounded-lg p-8 lg:p-12 border border-slate-700">
-            <h3 class="text-3xl font-bold mb-6 text-cyan-400">Engagement & Pricing</h3>
-            <p class="text-lg text-neutral-300 leading-relaxed mb-8">
-              Every project is unique. We work with organizations of all sizes, from startups to Fortune 500 companies. Our engagement models are flexible and designed to fit your specific needs and budget.
-            </p>
-            <div class="grid md:grid-cols-2 gap-8 mb-8">
-              <div class="bg-slate-950 p-6 rounded-lg border border-slate-700">
-                <h4 class="text-xl font-bold mb-4 text-neutral-100">Project-Based</h4>
-                <p class="text-neutral-300 mb-4">
-                  Fixed-scope projects with clear deliverables and timelines. Ideal for specific initiatives with defined requirements.
-                </p>
-                <div class="text-cyan-400 font-semibold">Starting at $50K</div>
-              </div>
-              <div class="bg-slate-950 p-6 rounded-lg border border-slate-700">
-                <h4 class="text-xl font-bold mb-4 text-neutral-100">Retainer Engagement</h4>
-                <p class="text-neutral-300 mb-4">
-                  Ongoing partnership with dedicated resources. Perfect for organizations looking for continuous support and iterative development.
-                </p>
-                <div class="text-cyan-400 font-semibold">Custom Pricing</div>
-              </div>
+    <section id="case-studies" class="py-20 bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-8">
+        <p class="uppercase text-xs tracking-[0.16em] text-cyan-400 mb-3">Case studies</p>
+        <h2 class="text-4xl lg:text-5xl font-bold text-neutral-100 mb-10">Featured Case Study Archeytpes</h2>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <article class="bg-slate-800 border border-slate-700 rounded-lg p-8">
+            <h3 class="text-2xl font-bold text-neutral-100 mb-4">Problem</h3>
+            <p class="text-neutral-300 mb-6">A digital rendering provider anticipated explosive demand in high-quality 3D content, and needed to rapidly grow service capacity before the market fully emerged.</p>
+            <div class="grid grid-cols-3 gap-4 text-center">
+              <div><div class="text-3xl font-bold text-cyan-400">$3.5B</div><div class="text-xs text-neutral-500 mt-1">Emerging Industry</div></div>
+              <div><div class="text-3xl font-bold text-cyan-400">2-10x</div><div class="text-xs text-neutral-500 mt-1">Lower Cost</div></div>
+              <div><div class="text-3xl font-bold text-cyan-400">$40M+</div><div class="text-xs text-neutral-500 mt-1">Capital Value</div></div>
             </div>
-            <div class="text-center">
-              <a href="#contact" class="inline-block bg-cyan-400 text-slate-950 px-8 py-4 rounded font-bold hover:bg-cyan-300 transition-fast focus:ring-2 focus:ring-cyan-400 focus:outline-none">
-                Schedule a Consultation
-              </a>
-            </div>
-          </div>
+          </article>
+          <article class="bg-slate-800 border border-slate-700 rounded-lg p-8">
+            <h3 class="text-2xl font-bold text-neutral-100 mb-4">Solution + Impact</h3>
+            <p class="text-neutral-300 mb-4">We designed rewards mechanisms critically needed to rapidly increase service capacity, tailoring for client’s innovative service architecture, technologies, and crucial third-party operator segment. Reward logics: accelerated operator onboarding, hedged risk on capacity expansion, incentivized performance aligned with platform economics.</p>
+            <p class="text-neutral-300 mb-6">Impact: Market dominance in a $3.5B emerging industry, operators outperforming competitors at 2-10x lower cost, major partnerships, and capital value increase from under $200k market cap to $40M+.</p>
+            <p class="text-cyan-400 font-semibold">Incentives with right strategy and execution become lasting infrastructure.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Proof/More? -->
-    <section id="proof" class="py-20">
+    <section id="team" class="py-24">
       <div class="max-w-7xl mx-auto px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-neutral-100">Proof & Credibility</h2>
-        </div>
-
-        <!-- Testimonials -->
-        <div class="mb-20">
-          <h3 class="text-3xl font-bold mb-8 text-center text-neutral-100">What Clients Say</h3>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-slate-800 rounded-lg p-8 border border-slate-700">
-              <div class="text-cyan-400 mb-4 text-2xl">"</div>
-              <p class="text-neutral-300 mb-6 italic">
-                The gamification system transformed our training program. Completion rates went from 30% to 92%, and employee satisfaction scores are the highest they've ever been.
-              </p>
-              <div class="border-t border-slate-700 pt-4">
-                <div class="font-semibold text-neutral-100">Sarah Chen</div>
-                <div class="text-sm text-neutral-400">VP of Learning & Development</div>
-                <div class="text-sm text-neutral-500">Fortune 500 Retailer</div>
-              </div>
-            </div>
-            <div class="bg-slate-800 rounded-lg p-8 border border-slate-700">
-              <div class="text-cyan-400 mb-4 text-2xl">"</div>
-              <p class="text-neutral-300 mb-6 italic">
-                Working with Rewards Logic was a game-changer. Their systematic approach and deep expertise resulted in a solution that not only engaged our team but drove measurable business results.
-              </p>
-              <div class="border-t border-slate-700 pt-4">
-                <div class="font-semibold text-neutral-100">Michael Rodriguez</div>
-                <div class="text-sm text-neutral-400">Chief Sales Officer</div>
-                <div class="text-sm text-neutral-500">Tech Startup</div>
-              </div>
-            </div>
-            <div class="bg-slate-800 rounded-lg p-8 border border-slate-700">
-              <div class="text-cyan-400 mb-4 text-2xl">"</div>
-              <p class="text-neutral-300 mb-6 italic">
-                The ROI was evident within months. We saw significant improvements in engagement, compliance, and overall performance. The investment paid for itself multiple times over.
-              </p>
-              <div class="border-t border-slate-700 pt-4">
-                <div class="font-semibold text-neutral-100">Dr. Jennifer Park</div>
-                <div class="text-sm text-neutral-400">Chief Medical Officer</div>
-                <div class="text-sm text-neutral-500">Healthcare System</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Articles & Resources -->
-        <div class="mb-20">
-          <h3 class="text-3xl font-bold mb-8 text-center text-neutral-100">Articles & Resources</h3>
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <a href="#" class="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-cyan-400 transition-fast block group">
-              <div class="text-cyan-400 text-sm font-semibold mb-2">ARTICLE</div>
-              <h4 class="text-xl font-bold mb-3 text-neutral-100 group-hover:text-cyan-400 transition-fast">The Science Behind Effective Gamification</h4>
-              <p class="text-neutral-400 mb-4">Exploring the behavioral psychology principles that drive engagement...</p>
-              <div class="text-cyan-400 font-semibold">Read More →</div>
-            </a>
-            <a href="#" class="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-cyan-400 transition-fast block group">
-              <div class="text-cyan-400 text-sm font-semibold mb-2">CASE STUDY</div>
-              <h4 class="text-xl font-bold mb-3 text-neutral-100 group-hover:text-cyan-400 transition-fast">Measuring ROI in Gamification</h4>
-              <p class="text-neutral-400 mb-4">How to quantify the impact of gamification investments...</p>
-              <div class="text-cyan-400 font-semibold">Read More →</div>
-            </a>
-            <a href="#" class="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-cyan-400 transition-fast block group">
-              <div class="text-cyan-400 text-sm font-semibold mb-2">WHITEPAPER</div>
-              <h4 class="text-xl font-bold mb-3 text-neutral-100 group-hover:text-cyan-400 transition-fast">Enterprise Gamification Best Practices</h4>
-              <p class="text-neutral-400 mb-4">Comprehensive guide to implementing gamification at scale...</p>
-              <div class="text-cyan-400 font-semibold">Read More →</div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Client Logos -->
-        <div class="mb-20">
-          <h3 class="text-3xl font-bold mb-8 text-center text-neutral-100">Trusted By</h3>
-          <div class="bg-slate-800 rounded-lg p-12 border border-slate-700">
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center opacity-60">
-              <div class="bg-slate-950 rounded-lg p-4 h-20 flex items-center justify-center">
-                <span class="text-neutral-600 font-bold text-sm">CLIENT 1</span>
-              </div>
-              <div class="bg-slate-950 rounded-lg p-4 h-20 flex items-center justify-center">
-                <span class="text-neutral-600 font-bold text-sm">CLIENT 2</span>
-              </div>
-              <div class="bg-slate-950 rounded-lg p-4 h-20 flex items-center justify-center">
-                <span class="text-neutral-600 font-bold text-sm">CLIENT 3</span>
-              </div>
-              <div class="bg-slate-950 rounded-lg p-4 h-20 flex items-center justify-center">
-                <span class="text-neutral-600 font-bold text-sm">CLIENT 4</span>
-              </div>
-              <div class="bg-slate-950 rounded-lg p-4 h-20 flex items-center justify-center">
-                <span class="text-neutral-600 font-bold text-sm">CLIENT 5</span>
-              </div>
-              <div class="bg-slate-950 rounded-lg p-4 h-20 flex items-center justify-center">
-                <span class="text-neutral-600 font-bold text-sm">CLIENT 6</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Additional Trust Builders -->
+        <p class="uppercase text-xs tracking-[0.16em] text-cyan-400 mb-3">Partnering on gamification and incentive design with...</p>
+        <h2 class="text-4xl lg:text-5xl font-bold text-neutral-100 mb-10">Considering whether reward systems could work for your business? These pieces were written for people like you thinking through key questions.</h2>
         <div class="grid md:grid-cols-3 gap-8">
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 text-center">
-            <div class="text-5xl font-bold text-cyan-400 mb-4">15+</div>
-            <div class="text-xl font-semibold text-neutral-100 mb-2">Years Experience</div>
-            <div class="text-neutral-400">In gamification and behavioral design</div>
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-8">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Founder portrait" class="w-full h-52 object-cover rounded mb-5" />
+            <h3 class="text-xl font-bold text-neutral-100">About Us</h3>
+            <p class="text-cyan-400 text-sm mb-3">Michael Vossen, Founder</p>
+            <p class="text-sm text-neutral-400">Former senior consulting and research lead at Smith and Crown. Founder/CPO of Radiant Tactics. Ph.D Philosophy of Action, Queens University.</p>
           </div>
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 text-center">
-            <div class="text-5xl font-bold text-cyan-400 mb-4">200+</div>
-            <div class="text-xl font-semibold text-neutral-100 mb-2">Projects Delivered</div>
-            <div class="text-neutral-400">Across industries and company sizes</div>
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-8">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="Partner portrait" class="w-full h-52 object-cover rounded mb-5" />
+            <h3 class="text-xl font-bold text-neutral-100">What others say</h3>
+            <p class="text-cyan-400 text-sm mb-3">Hugo May, Lemma</p>
+            <p class="text-sm text-neutral-400 italic">“It is not everyday that you get to play a game built by one of the top crypto researchers to ever think about gamification and incentive systems.”</p>
           </div>
-          <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 text-center">
-            <div class="text-5xl font-bold text-cyan-400 mb-4">98%</div>
-            <div class="text-xl font-semibold text-neutral-100 mb-2">Client Satisfaction</div>
-            <div class="text-neutral-400">Repeat engagement and referrals</div>
+          <div class="bg-slate-800 border border-slate-700 rounded-lg p-8">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=500&q=80" alt="Advisory portrait" class="w-full h-52 object-cover rounded mb-5" />
+            <h3 class="text-xl font-bold text-neutral-100">Michael Vossen, PhD</h3>
+            <p class="text-cyan-400 text-sm mb-3">Thought Leadership</p>
+            <p class="text-sm text-neutral-400 italic">“Many clients come in curious but unconvinced. I wrote these to give project leaders and decision-makers an honest picture of what reward systems can and can't do. Let’s have our first conversation be about your specific situation, not first principles.”</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-slate-900/50">
-      <div class="max-w-4xl mx-auto px-8">
-        <div class="text-center mb-12">
-          <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-neutral-100">Ready to Transform Your Organization?</h2>
-          <p class="text-xl text-neutral-400">
-            Let's discuss how gamification can drive engagement and results for your business
-          </p>
+    <section id="contact" class="py-24 bg-slate-900/50">
+      <div class="max-w-5xl mx-auto px-8 text-center">
+        <h2 class="text-4xl lg:text-5xl font-bold text-neutral-100 mb-6">Ready to shape needed behaviors?</h2>
+        <p class="text-lg text-neutral-300 mb-10 leading-relaxed">
+          We work best when you come with a real problem or a direction you're trying to move in — even a rough one. Tell us what you're trying to achieve, and we'll tell you honestly whether and how we can help.
+        </p>
+        <p class="text-xl text-neutral-200 italic mb-10">The best time to design good incentive systems is before you need them. The second best time is now.</p>
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+          <a href="#" class="bg-cyan-400 text-slate-950 px-8 py-4 rounded font-bold hover:bg-cyan-300 transition-fast">Book Collaboration</a>
+          <a href="#" class="border border-slate-700 px-8 py-4 rounded font-semibold hover:border-cyan-400 hover:text-cyan-300 transition-fast">Book Call to Discuss the Problem-Solving and Thought Leadership</a>
         </div>
-        <div class="bg-slate-800 rounded-lg p-8 lg:p-12 border border-slate-700">
-          <form class="space-y-6">
-            <div class="grid md:grid-cols-2 gap-6">
-              <div>
-                <label for="name" class="block text-sm font-semibold text-neutral-300 mb-2">Name</label>
-                <input type="text" id="name" name="name" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-neutral-300 focus:ring-2 focus:ring-cyan-400 focus:outline-none focus:border-cyan-400 transition-fast" required />
-              </div>
-              <div>
-                <label for="email" class="block text-sm font-semibold text-neutral-300 mb-2">Email</label>
-                <input type="email" id="email" name="email" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-neutral-300 focus:ring-2 focus:ring-cyan-400 focus:outline-none focus:border-cyan-400 transition-fast" required />
-              </div>
-            </div>
-            <div>
-              <label for="company" class="block text-sm font-semibold text-neutral-300 mb-2">Company</label>
-              <input type="text" id="company" name="company" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-neutral-300 focus:ring-2 focus:ring-cyan-400 focus:outline-none focus:border-cyan-400 transition-fast" />
-            </div>
-            <div>
-              <label for="message" class="block text-sm font-semibold text-neutral-300 mb-2">Message</label>
-              <textarea id="message" name="message" rows="5" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-neutral-300 focus:ring-2 focus:ring-cyan-400 focus:outline-none focus:border-cyan-400 transition-fast" required></textarea>
-            </div>
-            <div class="text-center">
-              <button type="submit" class="bg-cyan-400 text-slate-950 px-8 py-4 rounded-lg font-bold hover:bg-cyan-300 transition-fast focus:ring-2 focus:ring-cyan-400 focus:outline-none">
-                Send Message
-              </button>
-            </div>
-          </form>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-lg p-8 text-left">
+          <h3 class="text-2xl font-bold text-neutral-100 mb-4">FAQs</h3>
+          <div class="space-y-4">
+            <details class="bg-slate-900 rounded p-5 border border-slate-700">
+              <summary class="font-semibold text-neutral-100 cursor-pointer">Questions?</summary>
+              <p class="text-neutral-400 mt-3">You can reach out to us here.</p>
+            </details>
+            <details class="bg-slate-900 rounded p-5 border border-slate-700">
+              <summary class="font-semibold text-neutral-100 cursor-pointer">How do we ensure continued success?</summary>
+              <p class="text-neutral-400 mt-3">Implement, measure, improve.</p>
+            </details>
+            <details class="bg-slate-900 rounded p-5 border border-slate-700">
+              <summary class="font-semibold text-neutral-100 cursor-pointer">How do we plan for and mitigate future risks?</summary>
+              <p class="text-neutral-400 mt-3">Ethics and Reputation Risks Assessment, with rescue intervention when needed.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Footer -->
     <footer class="bg-slate-950 border-t border-slate-800 py-12">
       <div class="max-w-7xl mx-auto px-8">
         <div class="grid md:grid-cols-4 gap-8 mb-8">
           <div>
             <div class="text-2xl font-bold font-['Space_Grotesk'] text-cyan-400 mb-4">Rewards Logic</div>
-            <p class="text-neutral-400">Shape Needed Behaviors</p>
+            <p class="text-neutral-400">Shape needed behaviors</p>
           </div>
           <div>
-            <h4 class="font-semibold text-neutral-100 mb-4">Services</h4>
+            <h4 class="font-semibold text-neutral-100 mb-4">About</h4>
             <ul class="space-y-2 text-neutral-400">
-              <li><a href="#how-us" class="hover:text-cyan-400 transition-fast">Strategy & Design</a></li>
-              <li><a href="#how-us" class="hover:text-cyan-400 transition-fast">Implementation</a></li>
-              <li><a href="#how-us" class="hover:text-cyan-400 transition-fast">Analytics</a></li>
+              <li><a href="#about-us" class="hover:text-cyan-400 transition-fast">What makes us different</a></li>
+              <li><a href="#team" class="hover:text-cyan-400 transition-fast">Partnering on gamification and incentive design</a></li>
             </ul>
           </div>
           <div>
-            <h4 class="font-semibold text-neutral-100 mb-4">Resources</h4>
+            <h4 class="font-semibold text-neutral-100 mb-4">Capabilities</h4>
             <ul class="space-y-2 text-neutral-400">
-              <li><a href="#proof" class="hover:text-cyan-400 transition-fast">Case Studies</a></li>
-              <li><a href="#proof" class="hover:text-cyan-400 transition-fast">Articles</a></li>
-              <li><a href="#gamification" class="hover:text-cyan-400 transition-fast">Why Gamification?</a></li>
+              <li><a href="#services" class="hover:text-cyan-400 transition-fast">Services</a></li>
+              <li><a href="#case-studies" class="hover:text-cyan-400 transition-fast">Case studies</a></li>
             </ul>
           </div>
           <div>
-            <h4 class="font-semibold text-neutral-100 mb-4">Connect</h4>
+            <h4 class="font-semibold text-neutral-100 mb-4">Contact</h4>
             <ul class="space-y-2 text-neutral-400">
-              <li><a href="#contact" class="hover:text-cyan-400 transition-fast">Contact</a></li>
-              <li><a href="#" class="hover:text-cyan-400 transition-fast">LinkedIn</a></li>
+              <li><a href="#contact" class="hover:text-cyan-400 transition-fast">Book collaboration</a></li>
+              <li><a href="#contact" class="hover:text-cyan-400 transition-fast">Book call</a></li>
             </ul>
           </div>
         </div>
         <div class="border-t border-slate-800 pt-8 text-center text-neutral-500 text-sm">
-          <p>&copy; 2024 Rewards Logic. All rights reserved.</p>
+          <p>&copy; 2026 Rewards Logic. All rights reserved.</p>
         </div>
       </div>
     </footer>
 
-    <!-- Scroll Progress Bar -->
     <div id="scroll-progress" class="fixed left-0 top-0 w-1 h-full z-50 pointer-events-none ml-2">
       <div id="scroll-progress-bar" class="w-full bg-cyan-400 transition-all duration-150 ease-out" style="height: 0%; opacity: 0.2;"></div>
       <div id="scroll-progress-dots" class="absolute inset-0"></div>

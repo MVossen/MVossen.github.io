@@ -318,6 +318,7 @@
               href="https://www.linkedin.com/pulse/badging-versatile-gamification-requiring-strategy-michael-vossen-nb03c/"
               target="_blank"
               rel="noopener noreferrer"
+              data-article-badge="1"
               class="group block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
             >
               <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Founder portrait" class="w-full h-52 object-cover rounded mb-5 transition-opacity group-hover:opacity-90" />
@@ -332,6 +333,7 @@
               href="https://www.linkedin.com/pulse/badging-versatile-gamification-requiring-strategy-michael-vossen-nb03c/"
               target="_blank"
               rel="noopener noreferrer"
+              data-article-badge="2"
               class="group block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
             >
               <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="Partner portrait" class="w-full h-52 object-cover rounded mb-5 transition-opacity group-hover:opacity-90" />
@@ -348,6 +350,7 @@
               href="https://www.linkedin.com/pulse/badging-versatile-gamification-requiring-strategy-michael-vossen-nb03c/"
               target="_blank"
               rel="noopener noreferrer"
+              data-article-badge="3"
               class="group block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
             >
               <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=500&q=80" alt="Advisory portrait" class="w-full h-52 object-cover rounded mb-5 transition-opacity group-hover:opacity-90" />
@@ -465,6 +468,44 @@ Most strategies bridging trust gaps cost you: discounts for buyers, premium deal
     <div id="scroll-progress" class="fixed left-0 top-0 w-1 h-full z-50 pointer-events-none ml-2">
       <div id="scroll-progress-bar" class="w-full bg-cyan-400 transition-all duration-150 ease-out" style="height: 0%; opacity: 0.2;"></div>
       <div id="scroll-progress-dots" class="absolute inset-0"></div>
+    </div>
+
+    <div
+      id="article-badge-modal"
+      class="fixed inset-0 z-[200] hidden flex-col items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="Article exploration badge"
+    >
+      <button
+        type="button"
+        class="absolute inset-0 w-full h-full bg-slate-950/85 backdrop-blur-sm border-0 cursor-default appearance-none"
+        data-article-badge-dismiss
+        aria-label="Close"
+      ></button>
+      <div
+        class="relative z-10 w-full max-w-md rounded-xl border border-slate-600 bg-slate-800 p-8 shadow-2xl shadow-cyan-950/20"
+      >
+        <button
+          type="button"
+          class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg text-2xl leading-none text-neutral-400 transition-colors hover:bg-slate-700 hover:text-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          data-article-badge-dismiss
+          aria-label="Close dialog"
+        >
+          ×
+        </button>
+        <div id="article-badge-visual" class="pt-2"></div>
+        <p class="mt-8 text-center text-base leading-relaxed text-neutral-300">
+          You spent time digging farther than others. I'd appreciate collaborating more with you:
+          <a
+            href="https://www.linkedin.com/in/mjvossen/overlay/contact-info/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-cyan-400 underline decoration-cyan-400/40 underline-offset-2 transition-colors hover:text-cyan-300 hover:decoration-cyan-300"
+            >Connect or Follow</a>.
+        </p>
+      </div>
     </div>
 
     <script type="module" src="/src/main.ts"></script>

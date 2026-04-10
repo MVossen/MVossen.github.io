@@ -18,7 +18,7 @@ export function initializeSwiper() {
       spaceBetween: 30,
       loop: true,
       autoplay: {
-        delay: 5000,
+        delay: 10000,
         disableOnInteraction: false,
       },
       pagination: {

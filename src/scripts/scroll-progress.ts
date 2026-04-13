@@ -5,22 +5,117 @@ interface SectionDot {
   passed: boolean
 }
 
+function measureFinishLineWidth(
+  ctaCard: HTMLElement,
+  progressRoot: HTMLElement,
+): number {
+  const cr = ctaCard.getBoundingClientRect()
+  const br = progressRoot.getBoundingClientRect()
+  const cardCx = cr.left + cr.width / 2
+  return Math.max(0, cardCx - br.right)
+}
+
 export function initializeScrollProgress() {
+  const progressRoot = document.getElementById('scroll-progress')
   const progressBar = document.getElementById('scroll-progress-bar')
   const dotsContainer = document.getElementById('scroll-progress-dots')
-  
-  if (!progressBar || !dotsContainer) return
+  const ctaCard = document.getElementById('contact-cta-card')
+  const finishLine = document.getElementById('contact-cta-finish-line')
+  const ctaBook = document.getElementById('contact-cta-book')
 
-  // Track the maximum scroll percentage reached
+  if (!progressBar || !dotsContainer || !progressRoot) return
+
+  const rootEl = progressRoot
+  const barEl = progressBar
+  const dotsEl = dotsContainer
+
   let maxScrollPercentage = 0
   const sectionDots: SectionDot[] = []
 
-  // Find all sections with IDs (matching navigation links)
+  let journeyComplete = false
+  let ctaChargeStarted = false
+  let ctaFullyCharged = false
+
   const sectionIds = ['gamification', 'why-us', 'how-us', 'proof', 'contact']
-  
+
+  function syncFinishLineWidth() {
+    if (
+      journeyComplete ||
+      !ctaFullyCharged ||
+      !finishLine ||
+      !ctaCard ||
+      !rootEl
+    ) {
+      return
+    }
+    const w = measureFinishLineWidth(ctaCard, rootEl)
+    finishLine.style.transition = 'none'
+    finishLine.style.width = `${w}px`
+    void finishLine.offsetHeight
+    finishLine.style.transition = ''
+  }
+
+  function runCtaChargeSequence() {
+    if (
+      journeyComplete ||
+      ctaChargeStarted ||
+      !finishLine ||
+      !ctaCard ||
+      !rootEl
+    ) {
+      return
+    }
+
+    ctaChargeStarted = true
+
+    const w = measureFinishLineWidth(ctaCard, rootEl)
+
+    if (w < 2) {
+      finishLine.style.width = '0'
+      finishLine.style.opacity = '0'
+      ctaCard.classList.add('contact-cta-charged')
+      ctaFullyCharged = true
+      return
+    }
+
+    finishLine.style.width = '0'
+    finishLine.style.opacity = '0'
+    finishLine.style.transition = 'none'
+    void finishLine.offsetHeight
+
+    finishLine.style.transition =
+      'width 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease'
+
+    requestAnimationFrame(() => {
+      finishLine.style.opacity = '1'
+      finishLine.style.width = `${w}px`
+    })
+
+    const onLineDone = (ev: TransitionEvent) => {
+      if (ev.propertyName !== 'width') return
+      finishLine.removeEventListener('transitionend', onLineDone)
+      ctaCard.classList.add('contact-cta-charged')
+      ctaFullyCharged = true
+    }
+
+    finishLine.addEventListener('transitionend', onLineDone)
+  }
+
+  function spendJourneyEnergy() {
+    if (journeyComplete) return
+    journeyComplete = true
+    rootEl.classList.add('scroll-progress-spent')
+    ctaCard?.classList.remove('contact-cta-charged')
+    if (finishLine) {
+      finishLine.style.transition = 'opacity 1s ease'
+      finishLine.style.opacity = '0'
+    }
+    barEl.style.opacity = '0'
+    dotsEl.style.opacity = '0'
+  }
+
   const initializeDots = () => {
-    // Clear existing dots
-    dotsContainer.innerHTML = ''
+    dotsEl.innerHTML = ''
     sectionDots.length = 0
 
     const windowHeight = window.innerHeight
@@ -29,62 +124,35 @@ export function initializeScrollProgress() {
 
     if (scrollableHeight <= 0) return
 
-    // Create dots for each section
-    sectionIds.forEach((sectionId, index) => {
+    sectionIds.forEach((sectionId) => {
       const section = document.getElementById(sectionId)
       if (!section) return
 
-      const isLastDot = index === sectionIds.length - 1
-
-      // Get section position relative to document
-      // Use offsetTop which gives position relative to offsetParent (usually body)
       let sectionTop = section.offsetTop
       let offsetParent = section.offsetParent as HTMLElement | null
       while (offsetParent && offsetParent !== document.body) {
         sectionTop += offsetParent.offsetTop
         offsetParent = offsetParent.offsetParent as HTMLElement | null
       }
-      
-      // Calculate what scroll position would show this section
-      // For sections in the initial viewport, the scroll position is 0
-      // For sections below, it's the position needed to scroll to reach them
-      const scrollPosition = Math.max(0, sectionTop)
-      
-      // Map scroll position to percentage of scrollable height
-      // This matches the progress bar calculation: (scrollTop / scrollableHeight) * 100
-      const positionPercentage = scrollableHeight > 0
-        ? (scrollPosition / scrollableHeight) * 100
-        : 0
 
-      // Clamp to 0-100% to ensure dots stay within viewport
+      const scrollPosition = Math.max(0, sectionTop)
+      const positionPercentage =
+        scrollableHeight > 0 ? (scrollPosition / scrollableHeight) * 100 : 0
       const clampedPercentage = Math.max(0, Math.min(100, positionPercentage))
 
-      // Create dot element (star for last dot, circle for others)
       const dot = document.createElement('div')
-      dot.className = 'absolute left-1/2 transition-all duration-300'
+      dot.className =
+        'absolute left-1/2 w-2 h-2 rounded-full bg-cyan-400 opacity-40 transition-all duration-300'
       dot.style.top = `${clampedPercentage}%`
       dot.style.transform = 'translateX(-50%)'
-      
-      if (isLastDot) {
-        // Create orange star for the last dot
-        dot.innerHTML = `
-          <svg class="w-3 h-3 text-orange-400 opacity-40 transition-all duration-300" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-          </svg>
-        `
-        dot.classList.add('scroll-star')
-      } else {
-        // Regular cyan circle for other dots
-        dot.className += ' w-2 h-2 rounded-full bg-cyan-400 opacity-40'
-      }
-      
-      dotsContainer.appendChild(dot)
+
+      dotsEl.appendChild(dot)
 
       sectionDots.push({
         element: dot,
         sectionId,
         positionPercentage: clampedPercentage,
-        passed: false
+        passed: false,
       })
     })
   }
@@ -93,83 +161,87 @@ export function initializeScrollProgress() {
     const windowHeight = window.innerHeight
     const documentHeight = document.documentElement.scrollHeight
     const scrollTop = window.scrollY || document.documentElement.scrollTop
-    
-    // Calculate current scroll percentage
+
     const scrollableHeight = documentHeight - windowHeight
-    const currentScrollPercentage = scrollableHeight > 0 
-      ? (scrollTop / scrollableHeight) * 100 
-      : 0
-    
-    // Update max scroll percentage if current is greater
+    const currentScrollPercentage =
+      scrollableHeight > 0 ? (scrollTop / scrollableHeight) * 100 : 0
+
     if (currentScrollPercentage > maxScrollPercentage) {
       maxScrollPercentage = currentScrollPercentage
     }
-    
-    // Update height and opacity based on max scroll percentage
-    progressBar.style.height = `${maxScrollPercentage}%`
-    
-    // Update opacity: starts at 0.2, increases to 1.0 as user scrolls
-    // Using a smooth curve for better visual effect
-    const opacity = 0.2 + (maxScrollPercentage / 100) * 0.8
-    progressBar.style.opacity = opacity.toString()
 
-    // Check and update dots when sections are passed
-    sectionDots.forEach(dot => {
+    barEl.style.height = `${maxScrollPercentage}%`
+
+    if (!journeyComplete) {
+      const opacity = 0.2 + (maxScrollPercentage / 100) * 0.8
+      barEl.style.opacity = opacity.toString()
+      dotsEl.style.opacity = '1'
+    }
+
+    sectionDots.forEach((dot) => {
       const section = document.getElementById(dot.sectionId)
       if (!section) return
 
       const sectionTop = section.getBoundingClientRect().top + window.scrollY
-      const hasPassed = scrollTop + windowHeight * 0.5 >= sectionTop // Consider passed when section is 50% up the viewport
+      const hasPassed = scrollTop + windowHeight * 0.5 >= sectionTop
 
       if (hasPassed && !dot.passed) {
         dot.passed = true
-        
-        if (dot.sectionId === 'contact') {
-          // Special animation for the star (last dot)
-          const starSvg = dot.element.querySelector('svg')
-          if (starSvg) {
-            starSvg.classList.remove('opacity-40')
-            starSvg.classList.add('opacity-100')
-
-            starSvg.classList.remove('w-3')
-            starSvg.classList.remove('h-3')
-            starSvg.classList.add('w-5')
-            starSvg.classList.add('h-5')
-            // Add animation class and remove it after animation completes
-            starSvg.classList.add('animate-star-pop')
-            setTimeout(() => {
-              starSvg.classList.remove('animate-star-pop')
-            }, 600)
-          }
-        } else {
-          // Regular animation for other dots
-          dot.element.classList.remove('opacity-40')
-          dot.element.classList.add('opacity-100', 'scale-125')
-        }
+        dot.element.classList.remove('opacity-40')
+        dot.element.classList.add('opacity-100', 'scale-125')
       }
     })
   }
 
-  // Initialize dots and progress
   initializeDots()
   updateProgress()
 
-  // Update on scroll (throttled for performance)
   let ticking = false
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        updateProgress()
-        ticking = false
-      })
-      ticking = true
-    }
-  }, { passive: true })
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateProgress()
+          ticking = false
+        })
+        ticking = true
+      }
+    },
+    { passive: true },
+  )
 
-  // Update on resize (reinitialize dots and reset max)
-  window.addEventListener('resize', () => {
-    maxScrollPercentage = 0
-    initializeDots()
-    updateProgress()
-  }, { passive: true })
+  window.addEventListener(
+    'resize',
+    () => {
+      maxScrollPercentage = 0
+      initializeDots()
+      updateProgress()
+      syncFinishLineWidth()
+    },
+    { passive: true },
+  )
+
+  if (ctaCard && finishLine && rootEl) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.some(
+          (e) => e.isIntersecting && e.intersectionRatio >= 0.22,
+        )
+        if (hit && !journeyComplete) {
+          requestAnimationFrame(() => runCtaChargeSequence())
+        }
+      },
+      { threshold: [0, 0.15, 0.22, 0.35, 0.5] },
+    )
+    io.observe(ctaCard)
+  }
+
+  ctaBook?.addEventListener('click', (e) => {
+    const href = ctaBook.getAttribute('href')
+    if (href === '#' || href === '') {
+      e.preventDefault()
+    }
+    spendJourneyEnergy()
+  })
 }

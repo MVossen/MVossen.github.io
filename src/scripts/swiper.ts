@@ -8,26 +8,30 @@ import { Autoplay, Pagination, Navigation } from 'swiper/modules'
 // Function to initialize Swiper carousels
 export function initializeSwiper() {
     // Initialize Impact Carousel (Before/After)
-    const impactCarousel = document.querySelector<HTMLElement>('.impact-carousel')
-    if (!impactCarousel) {
+    const impactHost = document.querySelector<HTMLElement>('.impact-carousel-host')
+    const impactCarousel = impactHost?.querySelector<HTMLElement>('.impact-carousel')
+    if (!impactHost || !impactCarousel) {
       console.warn('Impact carousel element not found')
     } else {
       new Swiper(impactCarousel, {
       modules: [Autoplay, Pagination, Navigation],
       slidesPerView: 1,
-      spaceBetween: 30,
+      // With slidesPerView 1, spaceBetween only adds margin between slides and can show a sliver of the next slide at the edge.
+      spaceBetween: 0,
       loop: true,
       autoplay: {
         delay: 10000,
         disableOnInteraction: false,
       },
       pagination: {
-        el: impactCarousel.querySelector('.swiper-pagination') as HTMLElement,
+        el: impactHost.querySelector(
+          '.impact-carousel-pagination-wrap .swiper-pagination',
+        ) as HTMLElement,
         clickable: true,
       },
       navigation: {
-        nextEl: impactCarousel.querySelector('.swiper-button-next') as HTMLElement,
-        prevEl: impactCarousel.querySelector('.swiper-button-prev') as HTMLElement,
+        nextEl: impactHost.querySelector('.swiper-button-next') as HTMLElement,
+        prevEl: impactHost.querySelector('.swiper-button-prev') as HTMLElement,
       },
       breakpoints: {
         768: {

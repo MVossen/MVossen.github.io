@@ -75,3 +75,30 @@ body {
     min-height: 0;
   }
 }
+
+/* Hero carousel: prev/next live in flex side columns (.impact-carousel-host), not absolutely over slides */
+.impact-carousel-host .impact-carousel-nav.swiper-button-prev,
+.impact-carousel-host .impact-carousel-nav.swiper-button-next {
+  position: static;
+  left: auto;
+  right: auto;
+  top: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+  --swiper-navigation-size: 36px;
+}
+
+/* Hero dots: el sits in .impact-carousel-frame under slides (not inside .swiper); undo Swiper absolute placement */
+.impact-carousel-pagination-wrap .swiper-pagination.swiper-pagination-horizontal,
+.impact-carousel-pagination-wrap .swiper-pagination {
+  position: relative;
+  bottom: auto !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100%;
+  transform: none;
+  /* Default Swiper inactive = dark @ 0.2 opacity — nearly invisible on slate-800 */
+  --swiper-pagination-color: rgb(34, 211, 238);
+  --swiper-pagination-bullet-inactive-color: rgb(186, 201, 217);
+  --swiper-pagination-bullet-inactive-opacity: 0.75;
+}

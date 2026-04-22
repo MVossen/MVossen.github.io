@@ -18,8 +18,20 @@ function getCardEl(id: string): HTMLElement | null {
   )
 }
 
-function getNameForId(id: string): string {
-  return getCardEl(id)?.dataset.name ?? id
+/** Visible title on the service card (text before the description <span>), else data-name, else id */
+function getDisplayTitleForServiceId(id: string): string {
+  const el = getCardEl(id)
+  if (!el) return id
+  for (const node of el.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const t = node.textContent?.replace(/\s+/g, ' ').trim()
+      if (t) return t
+    }
+    if (node.nodeType === Node.ELEMENT_NODE) break
+  }
+  const named = el.dataset.name?.trim()
+  if (named) return named
+  return id
 }
 
 function countFilled(slots: Slots): number {
@@ -67,15 +79,22 @@ function setPlacedClasses(slots: Slots): void {
   })
 }
 
+function clearSlotDragHighlight(slotEl: HTMLElement): void {
+  slotEl.classList.remove('border-[#00E5CC]', 'bg-[rgba(0,229,204,0.06)]')
+}
+
 function renderSlots(
   grid: HTMLElement,
   slots: Slots,
   onRemove: (slotIndex: number) => void,
 ): void {
   const slotEls = grid.querySelectorAll<HTMLElement>('[data-slot]')
-  slotEls.forEach((slotEl, i) => {
+  slotEls.forEach((slotEl) => {
+    clearSlotDragHighlight(slotEl)
+    const i = Number(slotEl.dataset.slot)
+    if (!Number.isInteger(i) || i < 0 || i >= MAX_SLOTS) return
+
     const id = slots[i]
-    slotEl.classList.remove('border-[#00E5CC]', 'bg-[rgba(0,229,204,0.06)]')
     if (!id) {
       slotEl.classList.remove(
         'items-start',
@@ -95,7 +114,7 @@ function renderSlots(
       slotEl.dataset.filled = 'false'
       return
     }
-    const name = getNameForId(id)
+    const name = getDisplayTitleForServiceId(id)
     slotEl.classList.remove('items-center', 'justify-center', 'border-dashed')
     slotEl.classList.add(
       'items-start',
@@ -143,7 +162,7 @@ function renderMobileSummary(
         .map(
           (id) => `
         <li class="flex items-start justify-between gap-3 text-sm text-neutral-200 border border-slate-700 rounded-lg px-3 py-2 bg-slate-900/50">
-          <span>${escapeHtml(getNameForId(id))}</span>
+          <span>${escapeHtml(getDisplayTitleForServiceId(id))}</span>
           <button type="button" class="text-neutral-500 hover:text-cyan-400 text-xs shrink-0" data-remove-id="${escapeHtml(id)}">remove</button>
         </li>`,
         )
@@ -152,8 +171,8 @@ function renderMobileSummary(
   `
   container.querySelectorAll<HTMLButtonElement>('[data-remove-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.dataset.removeId
-      if (id) onRemoveId(id)
+      const rid = btn.dataset.removeId
+      if (rid) onRemoveId(rid)
     })
   })
 }
@@ -161,6 +180,8 @@ function renderMobileSummary(
 export function initializeServicesPackage(): void {
   const root = document.getElementById('services-package')
   if (!root) return
+  if (root.dataset.servicesPackageBound === '1') return
+  root.dataset.servicesPackageBound = '1'
 
   const grid = root.querySelector<HTMLElement>('#package-drop-grid')
   const mobileSummary = root.querySelector<HTMLElement>('#package-mobile-summary')
@@ -214,7 +235,6 @@ export function initializeServicesPackage(): void {
     slots = slots.map((s) => (s === id ? null : s))
   }
 
-  // Mobile: tap to toggle
   root.querySelectorAll<HTMLElement>('[data-package-card]').forEach((card) => {
     card.addEventListener('click', (e) => {
       if (!isMobileLayout()) return
@@ -231,7 +251,6 @@ export function initializeServicesPackage(): void {
     })
   })
 
-  // Desktop: drag
   root.querySelectorAll<HTMLElement>('[data-package-card]').forEach((card) => {
     card.addEventListener('dragstart', (e) => {
       if (isMobileLayout() || card.dataset.placed === 'true') {
@@ -239,36 +258,62 @@ export function initializeServicesPackage(): void {
         return
       }
       dragging = card
+      const id = card.dataset.id?.trim() ?? ''
       card.classList.add('opacity-50')
-      e.dataTransfer?.setData('text/plain', card.dataset.id ?? '')
+      e.dataTransfer?.setData('text/plain', id)
       e.dataTransfer!.effectAllowed = 'copy'
     })
     card.addEventListener('dragend', () => {
       card.classList.remove('opacity-50')
       dragging = null
+      grid.querySelectorAll<HTMLElement>('[data-slot]').forEach(clearSlotDragHighlight)
     })
   })
 
-  grid.querySelectorAll<HTMLElement>('[data-slot]').forEach((slotEl) => {
-    slotEl.addEventListener('dragover', (e) => {
-      e.preventDefault()
-      if (slotEl.dataset.filled === 'true') return
-      e.dataTransfer!.dropEffect = 'copy'
-      slotEl.classList.add('border-[#00E5CC]', 'bg-[rgba(0,229,204,0.06)]')
+  grid.addEventListener('dragover', (e) => {
+    e.preventDefault()
+    const slotEl = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-slot]')
+    grid.querySelectorAll<HTMLElement>('[data-slot]').forEach((el) => {
+      if (el !== slotEl) clearSlotDragHighlight(el)
     })
-    slotEl.addEventListener('dragleave', () => {
-      slotEl.classList.remove('border-[#00E5CC]', 'bg-[rgba(0,229,204,0.06)]')
-    })
-    slotEl.addEventListener('drop', (e) => {
-      e.preventDefault()
-      slotEl.classList.remove('border-[#00E5CC]', 'bg-[rgba(0,229,204,0.06)]')
-      const idx = Number(slotEl.dataset.slot)
-      if (Number.isNaN(idx) || slots[idx] !== null || !dragging) return
-      const id = dragging.dataset.id
-      if (!id || slots.includes(id)) return
-      slots[idx] = id
-      sync()
-    })
+    if (!slotEl || !grid.contains(slotEl)) {
+      e.dataTransfer!.dropEffect = 'none'
+      return
+    }
+    if (slotEl.dataset.filled === 'true') {
+      e.dataTransfer!.dropEffect = 'none'
+      return
+    }
+    e.dataTransfer!.dropEffect = 'copy'
+    slotEl.classList.add('border-[#00E5CC]', 'bg-[rgba(0,229,204,0.06)]')
+  })
+
+  grid.addEventListener('dragleave', (e) => {
+    const slotEl = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-slot]')
+    if (!slotEl || !grid.contains(slotEl)) return
+    const related = e.relatedTarget as Node | null
+    if (related && slotEl.contains(related)) return
+    clearSlotDragHighlight(slotEl)
+  })
+
+  grid.addEventListener('drop', (e) => {
+    e.preventDefault()
+    const slotEl = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-slot]')
+    if (!slotEl || !grid.contains(slotEl)) return
+    clearSlotDragHighlight(slotEl)
+
+    const idx = Number(slotEl.dataset.slot)
+    if (!Number.isInteger(idx) || idx < 0 || idx >= MAX_SLOTS) return
+    if (slots[idx] !== null) return
+
+    const id =
+      dragging?.dataset?.id?.trim() ||
+      e.dataTransfer?.getData('text/plain')?.trim() ||
+      ''
+    if (!id || slots.includes(id)) return
+
+    slots[idx] = id
+    sync()
   })
 
   const mq = window.matchMedia(MOBILE_QUERY)

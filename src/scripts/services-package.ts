@@ -2,7 +2,7 @@
  * Gamified service package builder: drag-and-drop (desktop) / tap toggle (mobile).
  */
 
-const BOOKING_HREF = '#contact'
+const BOOKING_HREF = 'https://calendly.com/rewardslogic/30min'
 const MAX_SLOTS = 8
 const MOBILE_QUERY = '(max-width: 767px)'
 
@@ -46,10 +46,14 @@ function updateCTA(
   cta.setAttribute('aria-disabled', active ? 'false' : 'true')
   if (active) {
     cta.href = BOOKING_HREF
+    cta.target = '_blank'
+    cta.rel = 'noopener noreferrer'
     cta.classList.remove('text-neutral-500', 'pointer-events-none', 'cursor-default')
     cta.classList.add('text-[#00E5CC]', 'cursor-pointer', 'hover:underline')
   } else {
     cta.removeAttribute('href')
+    cta.removeAttribute('target')
+    cta.removeAttribute('rel')
     cta.classList.add('text-neutral-500', 'pointer-events-none', 'cursor-default')
     cta.classList.remove('text-[#00E5CC]', 'cursor-pointer', 'hover:underline')
   }

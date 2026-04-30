@@ -47,11 +47,6 @@ body {
   transition: opacity 1.1s ease-out !important;
 }
 
-#scroll-progress.scroll-progress-spent #scroll-progress-dots {
-  transition: opacity 1.1s ease-out;
-  opacity: 0 !important;
-}
-
 /* Services stage: equal column height + aligned card rows (lg+) */
 @media (min-width: 1024px) {
   #services-package .services-stage-grid {

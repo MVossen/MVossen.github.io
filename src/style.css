@@ -97,3 +97,16 @@ body {
   --swiper-pagination-bullet-inactive-color: rgb(186, 201, 217);
   --swiper-pagination-bullet-inactive-opacity: 0.75;
 }
+
+.testimonials-carousel-pagination-wrap .swiper-pagination.swiper-pagination-horizontal,
+.testimonials-carousel-pagination-wrap .swiper-pagination {
+  position: relative;
+  bottom: auto !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100%;
+  transform: none;
+  --swiper-pagination-color: rgb(34, 211, 238);
+  --swiper-pagination-bullet-inactive-color: rgb(186, 201, 217);
+  --swiper-pagination-bullet-inactive-opacity: 0.75;
+}

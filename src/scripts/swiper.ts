@@ -106,4 +106,27 @@ export function initializeSwiper() {
       },
       })
     }
+
+    const testimonialsHost = document.querySelector<HTMLElement>('.testimonials-carousel-host')
+    const testimonialsCarousel = testimonialsHost?.querySelector<HTMLElement>('.testimonials-carousel')
+    if (!testimonialsHost || !testimonialsCarousel) {
+      console.warn('Testimonials carousel element not found')
+    } else {
+      new Swiper(testimonialsCarousel, {
+        modules: [Autoplay, Pagination],
+        slidesPerView: 1,
+        spaceBetween: 0,
+        loop: true,
+        autoplay: {
+          delay: 7000,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: testimonialsHost.querySelector(
+            '.testimonials-carousel-pagination-wrap .swiper-pagination',
+          ) as HTMLElement,
+          clickable: true,
+        },
+      })
+    }
   }
